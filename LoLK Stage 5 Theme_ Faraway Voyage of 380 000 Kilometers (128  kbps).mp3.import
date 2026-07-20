@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bgbfbsfwmenhv"
+path="res://.godot/imported/LoLK Stage 5 Theme_ Faraway Voyage of 380 000 Kilometers (128  kbps).mp3-1a789270169be70d2a03bb0ff89b4900.mp3str"
+
+[deps]
+
+source_file="res://LoLK Stage 5 Theme_ Faraway Voyage of 380 000 Kilometers (128  kbps).mp3"
+dest_files=["res://.godot/imported/LoLK Stage 5 Theme_ Faraway Voyage of 380 000 Kilometers (128  kbps).mp3-1a789270169be70d2a03bb0ff89b4900.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://buyoxr8ki3gl7"
+path="res://.godot/imported/TD Game Over - Player's Score (128  kbps).mp3-084360494187c04c17d43fdc22d42bed.mp3str"
+
+[deps]
+
+source_file="res://TD Game Over - Player's Score (128  kbps).mp3"
+dest_files=["res://.godot/imported/TD Game Over - Player's Score (128  kbps).mp3-084360494187c04c17d43fdc22d42bed.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,65 @@
+[gd_scene load_steps=12 format=3 uid="uid://c3cnaspqpxhrv"]
+
+[ext_resource type="Script" path="res://Cenas/player.gd" id="1_xob21"]
+[ext_resource type="Texture2D" uid="uid://b1ljf4c6di4gj" path="res://Assets Space Invades/Player/NewPlayer.png" id="2_rpptu"]
+[ext_resource type="Script" path="res://Cenas/ShootTheBullet.gd" id="3_aqn8i"]
+[ext_resource type="AudioStream" uid="uid://dieiuadtftkkt" path="res://laser-zap-90575.mp3" id="4_midlb"]
+[ext_resource type="Texture2D" uid="uid://tdnit66ish8t" path="res://Assets Space Invades/Player/NewPlayer-explosion1.png" id="4_npbm3"]
+[ext_resource type="Texture2D" uid="uid://by37yjoapq8xm" path="res://Assets Space Invades/Player/NewPlayer-explosion2.png" id="5_q50po"]
+[ext_resource type="Texture2D" uid="uid://cthcwt6k3do0u" path="res://Assets Space Invades/Player/NewPlayer-explosion3.png" id="6_3kceb"]
+[ext_resource type="AudioStream" uid="uid://bq4tr0iustn2o" path="res://pichuun.mp3" id="7_8ai18"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4wxto"]
+size = Vector2(48, 20)
+
+[sub_resource type="Animation" id="Animation_ycssu"]
+resource_name = "destroy"
+length = 2.25
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("4_npbm3"), ExtResource("5_q50po"), ExtResource("6_3kceb"), ExtResource("4_npbm3"), ExtResource("5_q50po"), ExtResource("6_3kceb"), ExtResource("4_npbm3"), ExtResource("5_q50po"), ExtResource("6_3kceb")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ad416"]
+_data = {
+"destroy": SubResource("Animation_ycssu")
+}
+
+[node name="Player" type="Area2D"]
+collision_mask = 65
+script = ExtResource("1_xob21")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0.289663, 2)
+scale = Vector2(0.445793, 0.394397)
+texture = ExtResource("2_rpptu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_4wxto")
+
+[node name="ShootTheBullet" type="Node2D" parent="."]
+script = ExtResource("3_aqn8i")
+
+[node name="Lasersfx" type="AudioStreamPlayer2D" parent="ShootTheBullet"]
+stream = ExtResource("4_midlb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_ad416")
+}
+
+[node name="Pichuun" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_8ai18")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

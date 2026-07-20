@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://coga56a278m3p"]
+
+[ext_resource type="Script" path="res://Cenas/laser.gd" id="1_xw4se"]
+[ext_resource type="Texture2D" uid="uid://cv3thso7ajbpm" path="res://Assets Space Invades/Weapons/NewLaser.png" id="2_f2g0w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_esqeu"]
+size = Vector2(4, 10)
+
+[node name="Laser" type="Area2D"]
+collision_layer = 2
+collision_mask = 84
+script = ExtResource("1_xw4se")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, 2.98023e-08)
+scale = Vector2(0.482143, 0.682692)
+texture = ExtResource("2_f2g0w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_esqeu")

@@ -1,0 +1,114 @@
+[gd_scene load_steps=17 format=3 uid="uid://dqk1sw3pjsx7h"]
+
+[ext_resource type="PackedScene" uid="uid://c3cnaspqpxhrv" path="res://Cenas/player.tscn" id="1_x6plj"]
+[ext_resource type="PackedScene" uid="uid://qdrqao4hlnw5" path="res://Cenas/bullet_catcher.tscn" id="2_pwah6"]
+[ext_resource type="PackedScene" uid="uid://ddhuf8hyt04oe" path="res://Cenas/invader_spawner.tscn" id="3_154my"]
+[ext_resource type="Script" path="res://Cenas/UfoSpawner.gd" id="4_28lm2"]
+[ext_resource type="Script" path="res://Cenas/SpawnTimer.gd" id="4_g64jw"]
+[ext_resource type="Texture2D" uid="uid://dtud2jg083xu2" path="res://Assets Space Invades/SpaceInvadersBG.png" id="4_s6o6l"]
+[ext_resource type="PackedScene" uid="uid://dkmokkofmurh6" path="res://Cenas/bunker.tscn" id="6_dgdul"]
+[ext_resource type="AudioStream" uid="uid://dbosfiwu2reb4" path="res://touhou-ufo-item-change-sfx.mp3" id="7_74fti"]
+[ext_resource type="Script" path="res://Cenas/LifeManager.gd" id="8_dh3q1"]
+[ext_resource type="Script" path="res://Cenas/PointsCounter.gd" id="9_ja6dg"]
+[ext_resource type="PackedScene" uid="uid://d3q4rg32t1168" path="res://Cenas/ui.tscn" id="10_rnpyu"]
+[ext_resource type="AudioStream" uid="uid://bgbfbsfwmenhv" path="res://LoLK Stage 5 Theme_ Faraway Voyage of 380 000 Kilometers (128  kbps).mp3" id="11_2dm76"]
+[ext_resource type="AudioStream" uid="uid://buyoxr8ki3gl7" path="res://TD Game Over - Player's Score (128  kbps).mp3" id="12_31due"]
+[ext_resource type="AudioStream" uid="uid://040jrayq5mic" path="res://sega-rally-15-game-over-yeah1.mp3" id="13_1bngd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4e367"]
+size = Vector2(20, 649)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_riwpk"]
+size = Vector2(1111, 61)
+
+[node name="Main" type="Node"]
+
+[node name="BG" type="Node2D" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="BG"]
+offset_left = -640.0
+offset_top = -365.0
+offset_right = 622.0
+offset_bottom = 345.0
+texture = ExtResource("4_s6o6l")
+expand_mode = 1
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("1_x6plj")]
+position = Vector2(0, 300)
+
+[node name="BulletCatcher" parent="." instance=ExtResource("2_pwah6")]
+
+[node name="Invader_Spawner" parent="." instance=ExtResource("3_154my")]
+
+[node name="Wall" type="Node" parent="."]
+
+[node name="LeftWall" type="Area2D" parent="Wall"]
+collision_layer = 32
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall/LeftWall"]
+position = Vector2(-566, 0.5)
+shape = SubResource("RectangleShape2D_4e367")
+
+[node name="RightWall2" type="Area2D" parent="Wall"]
+collision_layer = 32
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall/RightWall2"]
+position = Vector2(566, 0.5)
+shape = SubResource("RectangleShape2D_4e367")
+
+[node name="BottomWall" type="Area2D" parent="Wall"]
+collision_layer = 32
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall/BottomWall"]
+position = Vector2(0.5, 287.5)
+shape = SubResource("RectangleShape2D_riwpk")
+
+[node name="UfoSpawner" type="Node2D" parent="."]
+position = Vector2(550, -260)
+script = ExtResource("4_28lm2")
+
+[node name="SpawnTimer" type="Timer" parent="UfoSpawner"]
+script = ExtResource("4_g64jw")
+
+[node name="Ufoalert" type="AudioStreamPlayer2D" parent="UfoSpawner"]
+stream = ExtResource("7_74fti")
+
+[node name="Bunker" parent="." instance=ExtResource("6_dgdul")]
+position = Vector2(-376, 174)
+
+[node name="Bunker2" parent="." instance=ExtResource("6_dgdul")]
+position = Vector2(-144, 174)
+
+[node name="Bunker3" parent="." instance=ExtResource("6_dgdul")]
+position = Vector2(144, 174)
+
+[node name="Bunker4" parent="." instance=ExtResource("6_dgdul")]
+position = Vector2(376, 174)
+
+[node name="LifeManager" type="Node" parent="."]
+script = ExtResource("8_dh3q1")
+
+[node name="PointsCounter" type="Node" parent="."]
+script = ExtResource("9_ja6dg")
+
+[node name="UI" parent="." instance=ExtResource("10_rnpyu")]
+
+[node name="GameMusic" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("11_2dm76")
+autoplay = true
+
+[node name="GameOverMusic" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("12_31due")
+
+[node name="GameOverSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("13_1bngd")
+
+[connection signal="area_entered" from="Wall/LeftWall" to="Invader_Spawner" method="_on_left_wall_area_entered"]
+[connection signal="area_entered" from="Wall/RightWall2" to="Invader_Spawner" method="_on_right_wall_2_area_entered"]
+[connection signal="area_entered" from="Wall/BottomWall" to="Invader_Spawner" method="_on_bottom_wall_area_entered"]
+[connection signal="timeout" from="UfoSpawner/SpawnTimer" to="UfoSpawner" method="_on_spawn_timer_timeout"]

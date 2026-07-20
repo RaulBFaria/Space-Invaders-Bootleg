@@ -1,0 +1,49 @@
+[gd_scene load_steps=8 format=3 uid="uid://cdo645xsc8tu"]
+
+[ext_resource type="Script" path="res://Cenas/ufo.gd" id="1_1oqg3"]
+[ext_resource type="Texture2D" uid="uid://dv5mnufo718xc" path="res://Assets Space Invades/Ufo/NewUfo.png" id="1_qof8v"]
+[ext_resource type="Script" path="res://Cenas/UfoShooting.gd" id="3_gffle"]
+[ext_resource type="Script" path="res://Cenas/SpawnTimer.gd" id="4_eyv8c"]
+[ext_resource type="AudioStream" uid="uid://cu7t0uhj2siab" path="res://explosion-91872.mp3" id="5_f4kmi"]
+[ext_resource type="AudioStream" uid="uid://c6sr2l2jalg3" path="res://touhou-bomb-get-sfx.mp3" id="6_wq1uq"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yt4vi"]
+custom_solver_bias = 1.0
+radius = 2.25
+height = 16.0
+
+[node name="Ufo" type="Area2D"]
+scale = Vector2(4, 4)
+collision_layer = 64
+collision_mask = 131
+script = ExtResource("1_1oqg3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -1)
+scale = Vector2(0.195, 0.185)
+texture = ExtResource("1_qof8v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_yt4vi")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[node name="UfoShooting" type="Node2D" parent="."]
+script = ExtResource("3_gffle")
+
+[node name="SpawnTimer" type="Timer" parent="UfoShooting"]
+script = ExtResource("4_eyv8c")
+min_timer = 1
+max_timer = 3
+
+[node name="Explosion" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_f4kmi")
+
+[node name="Bombget" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_wq1uq")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="timeout" from="UfoShooting/SpawnTimer" to="UfoShooting" method="_on_spawn_timer_timeout"]

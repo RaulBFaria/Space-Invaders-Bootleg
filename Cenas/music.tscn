@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://dyvioibjq8mml"]
+
+[ext_resource type="AudioStream" uid="uid://dgvja1covi6pt" path="res://Touhou 15 - Legacy of Lunatic Kingdom OST - Title Theme_ The Space Shrine Maiden Appears (128  kbps).mp3" id="1_0qxlb"]
+
+[node name="Music" type="AudioStreamPlayer"]
+stream = ExtResource("1_0qxlb")
+autoplay = true
